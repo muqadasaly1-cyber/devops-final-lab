@@ -1,0 +1,19 @@
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: Checkout@1
+    displayName: 'Source Code Checkout'
+
+  - task: Docker@2
+    displayName: 'Docker Image Build'
+    inputs:
+      command: build
+      Dockerfile: '**/Dockerfile'
+      tags: devops-lab-image
+
+  - script: echo "Build completed successfully!"
+    displayName: 'Display Build Success Message'
